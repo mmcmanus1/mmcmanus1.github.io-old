@@ -6,7 +6,7 @@ show_profile: false
 redirect_from:
   - /resume
 ---
-
+<!-- CV page with PDF embed -->
 <div class="cv-container">
   <div class="cv-buttons">
     <a href="https://github.com/mmcmanus1/resumes/raw/refs/heads/main/matt-mcmanus-resume-2026.pdf" class="download-btn" target="_blank">
