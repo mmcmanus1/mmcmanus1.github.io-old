@@ -380,8 +380,8 @@ select:focus {
   font-size: $type-size-6;
   background-color: #fff;
   color: #000;
-  border-width: 2px !important;
-  border-style: solid !important;
+  border-width: 2px;
+  border-style: solid;
   border-color: lighten(#000,50);
   border-radius: $border-radius;
 }

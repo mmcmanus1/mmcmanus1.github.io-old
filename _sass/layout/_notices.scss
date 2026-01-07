@@ -11,30 +11,40 @@
  */
 
 @mixin notice($notice-color) {
-  margin: 2em 0 !important;  /* override*/
+  margin: 2em 0;
   padding: 1em;
   font-family: $global-font-family;
-  font-size: $type-size-6 !important;
-  text-indent: initial; /* override*/
+  font-size: $type-size-6;
+  text-indent: initial;
   background-color: mix(#fff, $notice-color, 90%);
   border-radius: $border-radius;
   box-shadow: 0 1px 1px rgba($notice-color, 0.25);
   color: var(--global-code-text-color);
 
   h4 {
-    margin-top: 0 !important; /* override*/
+    margin-top: 0;
     margin-bottom: 0.75em;
-  }
-
-  @at-root .page__content #{&} h4 {
-    /* using at-root to override .page-content h4 font size*/
-    margin-bottom: 0;
-    font-size: 1em;
   }
 
   p {
     &:last-child {
-      margin-bottom: 0 !important; /* override*/
+      margin-bottom: 0;
+    }
+  }
+
+  // Override .page__content styles with higher specificity
+  @at-root .page__content #{&} {
+    margin: 2em 0;
+    font-size: $type-size-6;
+
+    h4 {
+      margin-top: 0;
+      margin-bottom: 0;
+      font-size: 1em;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
     }
   }
 

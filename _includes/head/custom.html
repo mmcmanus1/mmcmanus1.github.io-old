@@ -88,11 +88,11 @@
     width: 20px;
     height: 20px;
   }
-  /* Show moon by default (light mode), sun in dark mode */
-  .moon-icon { display: block; }
-  .sun-icon { display: none; }
-  html[data-theme="dark"] .moon-icon { display: none; }
-  html[data-theme="dark"] .sun-icon { display: block; }
+  /* Show moon by default (light mode), sun in dark mode - using ID for specificity */
+  #theme-toggle .moon-icon { display: inline !important; }
+  #theme-toggle .sun-icon { display: none !important; }
+  html[data-theme="dark"] #theme-toggle .moon-icon { display: none !important; }
+  html[data-theme="dark"] #theme-toggle .sun-icon { display: inline !important; }
 </style>
 
 <!-- end custom head snippets -->
