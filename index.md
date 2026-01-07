@@ -13,11 +13,8 @@ I am interested in making LLMs and RL agents trustworthy, aligned, and usable in
 ---
 
 - Previously an ML Engineer at [Bridgewater Associates](https://www.bridgewater.com/) (AIA Labs), developing LLM agents and RL pipelines for macro alpha generation.
-
 - Previously a Quantitative Researcher at [Two Sigma](https://www.twosigma.com/), developing factor-neutral cross-sectional alphas and leakage-safe walk-forward pipelines.
-
 - M.Eng. and B.S. in Computer Science from [MIT](https://www.eecs.mit.edu/) (GPA: 5.0/5.0). Worked with [Alan Edelman](https://math.mit.edu/~edelman/) at the Julia Lab on physics-informed neural ODEs, and [Una-May O'Reilly](https://alfagroup.csail.mit.edu/unamay) at the ALFA Lab on neuro-symbolic cybersecurity.
-
 - President of [MIT Pokerbots](https://pokerbots.org), a month-long autonomous poker competition for 250+ students. This sparked my interest in game theory and reinforcement learning.
 
 ---
