@@ -93,21 +93,21 @@
   }
 
   .moon-icon {
-    display: none;
+    display: inline;
   }
 
   .sun-icon {
-    display: inline;
+    display: none;
   }
 }
 
 html[data-theme="dark"] .theme-toggle-inline {
   .sun-icon {
-    display: none;
+    display: inline;
   }
 
   .moon-icon {
-    display: inline;
+    display: none;
   }
 }
 

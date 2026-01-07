@@ -5,19 +5,6 @@
 (function() {
   const toggle = document.getElementById('theme-toggle');
 
-  function updateToggleIcon() {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const sunIcon = document.querySelector('.sun-icon');
-    const moonIcon = document.querySelector('.moon-icon');
-    if (sunIcon && moonIcon) {
-      sunIcon.style.display = isDark ? 'block' : 'none';
-      moonIcon.style.display = isDark ? 'none' : 'block';
-    }
-  }
-
-  // Set initial icon state
-  updateToggleIcon();
-
   // Toggle handler
   if (toggle) {
     toggle.addEventListener('click', function() {
@@ -25,7 +12,6 @@
       const next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);
-      updateToggleIcon();
     });
   }
 })();
