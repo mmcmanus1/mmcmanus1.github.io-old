@@ -9,7 +9,7 @@ show_profile: false
 
 {% for post in site.papers reversed %}
   <div class="paper-item">
-    <h3><a href="{{ post.url | prepend: base_path }}">{{ post.title }}</a></h3>
+    <h3><a href="{{ post.paperurl }}">{{ post.title }}</a></h3>
     {% if post.date %}
       <div class="paper-date">{{ post.date | date: "%B %Y" }}</div>
     {% endif %}
