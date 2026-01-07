@@ -2,15 +2,18 @@
 permalink: /about/
 title: "About"
 author_profile: true
-redirect_from: 
+redirect_from:
   - /about.html
 ---
 
-I'm an ML Engineer on Bridgewater Associates' AI & ML Team (AIA Labs)—the internal research group that couples proprietary tabular-data models, reasoning engines, and large-language-model (LLM) systems to generate macro-investing alpha. 
+ML researcher interested in making LLMs and RL agents trustworthy, aligned, and usable in real-world scenarios.
 
 ---
 
 ## Background
+
+* Bridgewater Associates — ML Engineer (AIA Labs).
+  Developed LLM agents and RL pipelines coupling reasoning engines with macro data to generate investing alpha.
 
 * MIT — M.Eng. & B.S. in Computer Science (GPA 5.0/5.0).
   At the Julia Lab I developed a physics-informed neural-ODE framework that cut inertial-navigation drift by more than 60 percent in GPS-denied settings.([dspace.mit.edu][1])
