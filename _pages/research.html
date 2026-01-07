@@ -1,51 +1,23 @@
 ---
-layout: archive
+layout: centered
 title: "Research"
 permalink: /research/
-author_profile: false
+show_profile: false
 ---
 
 {% include base_path %}
 
-<div class="papers-container">
-  {% for post in site.papers reversed %}
-    <div class="paper-item">
-      {% include archive-single.html %}
-    </div>
-  {% endfor %}
-</div>
-
-<style>
-.papers-container {
-  margin-top: 2em;
-}
-
-.paper-item {
-  margin-bottom: 3em;
-  padding-bottom: 2em;
-  border-bottom: 1px solid #e1e4e8;
-}
-
-.paper-item:last-child {
-  border-bottom: none;
-}
-
-.archive__item-title {
-  margin-top: 0;
-  margin-bottom: 0.5em;
-}
-
-.archive__item-excerpt {
-  margin: 1em 0;
-  font-size: 0.95em;
-  line-height: 1.6;
-}
-
-.page__date {
-  color: #6c757d;
-  font-size: 0.9em;
-}
-</style>
+{% for post in site.papers reversed %}
+  <div class="paper-item">
+    <h3><a href="{{ post.url | prepend: base_path }}">{{ post.title }}</a></h3>
+    {% if post.date %}
+      <div class="paper-date">{{ post.date | date: "%B %Y" }}</div>
+    {% endif %}
+    {% if post.excerpt %}
+      <div class="paper-excerpt">{{ post.excerpt | markdownify | strip_html | truncate: 300 }}</div>
+    {% endif %}
+  </div>
+{% endfor %}
 
 
 

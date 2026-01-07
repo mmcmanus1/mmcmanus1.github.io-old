@@ -20,9 +20,10 @@
   (function() {
     var stored = localStorage.getItem('theme');
     var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (stored) {
-      document.documentElement.setAttribute('data-theme', stored);
-    } else if (prefersDark) {
+    if (stored === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else if (!stored && prefersDark) {
+      // No stored preference, use system preference
       document.documentElement.setAttribute('data-theme', 'dark');
     }
   })();
