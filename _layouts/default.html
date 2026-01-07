@@ -11,10 +11,12 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body>
+  <body{% if page.layout == 'centered' %} class="centered-page"{% endif %}>
 
     {% include browser-upgrade.html %}
-    {% include masthead.html %}
+    {% unless page.layout == 'centered' %}
+      {% include masthead.html %}
+    {% endunless %}
 
     {{ content }}
 
