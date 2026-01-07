@@ -9,7 +9,7 @@ redirect_from:
 
 <div class="cv-container">
   <div class="cv-buttons">
-    <a href="/files/matt_mcmanus_pristine_v2_1page.pdf" class="download-btn" target="_blank">
+    <a href="https://raw.githubusercontent.com/mmcmanus1/resumes/main/matt-mcmanus-resume-2026.pdf" class="download-btn" target="_blank">
       <i class="fas fa-download"></i> Download PDF
     </a>
     <a href="https://github.com/mmcmanus1/resumes" class="download-btn github-btn" target="_blank">
@@ -17,8 +17,8 @@ redirect_from:
     </a>
   </div>
 
-  <iframe src="/files/matt_mcmanus_pristine_v2_1page.pdf" title="Matt McManus Resume">
+  <iframe src="https://raw.githubusercontent.com/mmcmanus1/resumes/main/matt-mcmanus-resume-2026.pdf" title="Matt McManus Resume">
     <p>Your browser does not support embedded PDFs.
-       <a href="/files/matt_mcmanus_pristine_v2_1page.pdf">Download the resume</a> to view it.</p>
+       <a href="https://raw.githubusercontent.com/mmcmanus1/resumes/main/matt-mcmanus-resume-2026.pdf">Download the resume</a> to view it.</p>
   </iframe>
 </div>
