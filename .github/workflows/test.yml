@@ -1,0 +1,59 @@
+name: Dark Mode Tests
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - '_sass/**'
+      - '_includes/**'
+      - '_layouts/**'
+      - 'assets/js/**'
+      - 'tests/**'
+      - 'playwright.config.js'
+      - 'package.json'
+  pull_request:
+    branches: [master, main]
+    paths:
+      - '_sass/**'
+      - '_includes/**'
+      - '_layouts/**'
+      - 'assets/js/**'
+      - 'tests/**'
+      - 'playwright.config.js'
+      - 'package.json'
+
+jobs:
+  test:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        run: npm test -- --project=chromium
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30
