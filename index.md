@@ -1,7 +1,7 @@
 ---
-layout: single
+layout: centered
 title: ""
-author_profile: true
+show_profile: true
 description: "Matt McManus - ML Engineer at Bridgewater Associates specializing in LLMs, reinforcement learning, and scientific machine learning. MIT Computer Science M.Eng & B.S."
 keywords: "Matt McManus, ML Engineer, Bridgewater Associates, MIT, Machine Learning, LLM, Reinforcement Learning, Scientific Machine Learning"
 ---
