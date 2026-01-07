@@ -2,15 +2,17 @@
 layout: single
 title: ""
 author_profile: true
-description: "Matt McManus - ML Engineer at Bridgewater Associates specializing in LLMs, reinforcement learning, and scientific machine learning. MIT Computer Science M.Eng & B.S."
-keywords: "Matt McManus, ML Engineer, Bridgewater Associates, MIT, Machine Learning, LLM, Reinforcement Learning, Scientific Machine Learning"
+description: "Matt McManus - ML researcher specializing in LLMs, reinforcement learning, and scientific machine learning. MIT Computer Science M.Eng & B.S."
+keywords: "Matt McManus, ML Researcher, MIT, Machine Learning, LLM, Reinforcement Learning, Scientific Machine Learning"
 ---
 
-ML Engineer at [Bridgewater Associates](https://www.bridgewater.com/) (AIA Labs) working on using LLMs to generate macroeconomic alpha.
+ML researcher focused on LLMs, reinforcement learning, and scientific machine learning.
 
 I am interested in making LLMs and RL agents trustworthy, aligned, and usable in real-world scenarios.
 
 ---
+
+- Previously an ML Engineer at [Bridgewater Associates](https://www.bridgewater.com/) (AIA Labs), developing LLM agents and RL pipelines for macro alpha generation.
 
 - Previously a Quantitative Researcher at [Two Sigma](https://www.twosigma.com/), developing factor-neutral cross-sectional alphas and leakage-safe walk-forward pipelines.
 
