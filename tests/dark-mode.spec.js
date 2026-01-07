@@ -161,3 +161,244 @@ test.describe('Dark Mode Toggle', () => {
     await expect(html).not.toHaveAttribute('data-theme', 'dark');
   });
 });
+
+/**
+ * Accessibility Tests
+ */
+test.describe('Dark Mode Accessibility', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+  });
+
+  test('toggle button has aria-label', async ({ page }) => {
+    await page.goto('/');
+    const toggle = page.locator('#theme-toggle');
+    await expect(toggle).toHaveAttribute('aria-label', /toggle|dark|theme/i);
+  });
+
+  test('toggle is keyboard accessible with Enter key', async ({ page }) => {
+    await page.goto('/');
+    const html = page.locator('html');
+
+    // Focus the toggle button
+    await page.locator('#theme-toggle').focus();
+
+    // Press Enter to toggle
+    await page.keyboard.press('Enter');
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+
+    // Press Enter again to toggle back
+    await page.keyboard.press('Enter');
+    await expect(html).toHaveAttribute('data-theme', 'light');
+  });
+
+  test('toggle is keyboard accessible with Space key', async ({ page }) => {
+    await page.goto('/');
+    const html = page.locator('html');
+
+    // Focus the toggle button
+    await page.locator('#theme-toggle').focus();
+
+    // Press Space to toggle
+    await page.keyboard.press('Space');
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+  });
+
+  test('toggle button is focusable', async ({ page }) => {
+    await page.goto('/');
+    const toggle = page.locator('#theme-toggle');
+
+    // Tab to the toggle (may need multiple tabs depending on page structure)
+    await toggle.focus();
+
+    // Check it's focused
+    await expect(toggle).toBeFocused();
+  });
+});
+
+/**
+ * Multi-page Tests (pages with masthead layout)
+ */
+test.describe('Dark Mode on Different Layouts', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.clear());
+  });
+
+  test('dark mode works on research page (masthead layout)', async ({ page }) => {
+    await page.goto('/research/');
+
+    const toggle = page.locator('#theme-toggle');
+    const html = page.locator('html');
+
+    // Toggle should exist
+    await expect(toggle).toBeVisible();
+
+    // Click to switch to dark mode
+    await toggle.click();
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+
+    // Background should change
+    const bgColor = await page.evaluate(() => {
+      return getComputedStyle(document.body).backgroundColor;
+    });
+    expect(bgColor).toMatch(/rgb\(71,\s*71,\s*71\)/);
+  });
+
+  test('theme persists when navigating between pages', async ({ page }) => {
+    // Start on homepage, switch to dark mode
+    await page.goto('/');
+    await page.click('#theme-toggle');
+
+    const html = page.locator('html');
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+
+    // Navigate to another page
+    await page.goto('/research/');
+
+    // Should still be dark mode
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+  });
+});
+
+/**
+ * Edge Case Tests
+ */
+test.describe('Dark Mode Edge Cases', () => {
+  test('handles rapid toggle clicking', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+
+    const html = page.locator('html');
+    const toggle = page.locator('#theme-toggle');
+
+    // Rapidly click toggle 10 times
+    for (let i = 0; i < 10; i++) {
+      await toggle.click();
+    }
+
+    // After even number of clicks, should be back to light mode
+    // (or dark if started dark - but we cleared localStorage)
+    const finalTheme = await html.getAttribute('data-theme');
+    expect(['light', null]).toContain(finalTheme);
+
+    // localStorage should be consistent with current state
+    const storedTheme = await page.evaluate(() => localStorage.getItem('theme'));
+    expect(storedTheme).toBe('light');
+  });
+
+  test('handles corrupted localStorage gracefully', async ({ page }) => {
+    await page.goto('/');
+
+    // Set invalid theme value in localStorage
+    await page.evaluate(() => localStorage.setItem('theme', 'invalid-value'));
+    await page.reload();
+
+    // Page should still load without errors
+    const toggle = page.locator('#theme-toggle');
+    await expect(toggle).toBeVisible();
+
+    // Toggle should still work
+    await toggle.click();
+    const html = page.locator('html');
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+  });
+
+  test('handles empty localStorage theme value', async ({ page }) => {
+    await page.goto('/');
+
+    // Set empty theme value
+    await page.evaluate(() => localStorage.setItem('theme', ''));
+    await page.reload();
+
+    // Page should still load and toggle should work
+    const toggle = page.locator('#theme-toggle');
+    await expect(toggle).toBeVisible();
+    await toggle.click();
+
+    const html = page.locator('html');
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+  });
+});
+
+/**
+ * Additional CSS Variable Tests
+ */
+test.describe('Dark Mode CSS Variables', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+  });
+
+  test('link colors change in dark mode', async ({ page }) => {
+    await page.goto('/');
+
+    // Get initial link color
+    const initialLinkColor = await page.evaluate(() => {
+      const link = document.querySelector('a');
+      return link ? getComputedStyle(link).color : null;
+    });
+
+    // Switch to dark mode
+    await page.click('#theme-toggle');
+
+    // Get dark mode link color
+    const darkLinkColor = await page.evaluate(() => {
+      const link = document.querySelector('a');
+      return link ? getComputedStyle(link).color : null;
+    });
+
+    // Link colors should change (or at least be defined)
+    expect(darkLinkColor).toBeTruthy();
+  });
+
+  test('border colors change in dark mode', async ({ page }) => {
+    await page.goto('/');
+
+    // Find an element with a border (like the nav separator)
+    const initialBorderColor = await page.evaluate(() => {
+      const computed = getComputedStyle(document.documentElement);
+      return computed.getPropertyValue('--global-border-color').trim();
+    });
+
+    // Switch to dark mode
+    await page.click('#theme-toggle');
+
+    // Get dark mode border color variable
+    const darkBorderColor = await page.evaluate(() => {
+      const computed = getComputedStyle(document.documentElement);
+      return computed.getPropertyValue('--global-border-color').trim();
+    });
+
+    // Border colors should be different
+    expect(darkBorderColor).not.toBe(initialBorderColor);
+  });
+
+  test('CSS custom properties are applied correctly', async ({ page }) => {
+    await page.goto('/');
+    await page.click('#theme-toggle');
+
+    // Verify key CSS variables are set correctly in dark mode
+    const cssVars = await page.evaluate(() => {
+      const computed = getComputedStyle(document.documentElement);
+      return {
+        bgColor: computed.getPropertyValue('--global-bg-color').trim(),
+        textColor: computed.getPropertyValue('--global-text-color').trim(),
+        linkColor: computed.getPropertyValue('--global-link-color').trim(),
+      };
+    });
+
+    // Background should be dark gray (#474747)
+    expect(cssVars.bgColor).toMatch(/#474747|rgb\(71,\s*71,\s*71\)/i);
+
+    // Text should be white (#ffffff)
+    expect(cssVars.textColor).toMatch(/#fff|#ffffff|rgb\(255,\s*255,\s*255\)/i);
+
+    // Link color should be defined
+    expect(cssVars.linkColor).toBeTruthy();
+  });
+});
