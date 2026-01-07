@@ -5,7 +5,7 @@ author_profile: true
 redirect_from:
   - /about.html
 ---
-
+<!-- About page content -->
 ML researcher interested in making LLMs and RL agents trustworthy, aligned, and usable in real-world scenarios.
 
 ---
