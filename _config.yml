@@ -25,57 +25,21 @@ author:
   # Biographic information
   avatar           : "profile.png"
   name             : "Matt McManus"
-  pronouns         : # example: "she/her"  
-  bio              : "ML Engineer | Bridgewater Associates"
-  location         : "New York, NY"
-  employer         : "Bridgewater Associates"
+  pronouns         : # example: "she/her"
+  bio              : # Removed - info is in main content now
+  location         : # Removed - cleaner sidebar
+  employer         : # Removed - info is in main content now
   uri              : # URL
-  email            : null 
+  email            : null
 
   # Academic websites
-  academia         : # URL
-  arxiv            : # URL
-  googlescholar    : # "https://scholar.google.com/citations?user=PS_CX0AAAAAJ"
-  impactstory      : # URL
-  orcid            : # URL
-  semantic         : # URL
-  pubmed           : # URL
-  researchgate     : # URL
-  scopus           : # URL
+  googlescholar    : # Add your Google Scholar URL if you have one
 
   # Repositories and software development
-  bitbucket        : # Username - Update with your username on the site
-  codepen          : # Username
-  dribbble         : # Username
   github           : "mmcmanus1"
-  kaggle           : # Username  
-  stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")    
 
   # Social media
-  bluesky          : # Username
-  facebook         : # Username
-  flickr           : # Username
-  foursquare       : # Username
-  goodreads        : # Username
-  google_plus      : # Username
-  keybase          : # Username
-  instagram        : # Username
-  lastfm           : # Username
   linkedin         : "mattmcm"
-  mastodon         : # URL
-  medium           : # URL
-  pinterest        : # Username
-  soundcloud       : # Username
-  steam            : # Username
-  telegram         : # URL
-  tumblr           : # Username
-  twitter          : # Username for X / Twitter
-  vine             : # Username
-  weibo            : # Username
-  wikipedia        : # Username
-  xing             : # Username
-  youtube          : # Username
-  zhihu            : # Username
 
 # Publication Category - The following the list of publication categories and their headings
 publication_category:
