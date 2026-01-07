@@ -12,6 +12,10 @@ Gemfile.lock
 node_modules
 package-lock.json
 
+# Playwright test artifacts
+playwright-report/
+test-results/
+
 # Ignore the vendor file and bundle for alternative installation
 vendor/
 .bundle/
