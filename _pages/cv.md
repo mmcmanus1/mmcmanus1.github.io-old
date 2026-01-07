@@ -17,8 +17,8 @@ redirect_from:
     </a>
   </div>
 
-  <iframe src="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/mmcmanus1/resumes/main/matt-mcmanus-resume-2026.pdf&embedded=true" title="Matt McManus Resume">
+  <object data="https://raw.githubusercontent.com/mmcmanus1/resumes/main/matt-mcmanus-resume-2026.pdf" type="application/pdf">
     <p>Your browser does not support embedded PDFs.
-       <a href="https://raw.githubusercontent.com/mmcmanus1/resumes/main/matt-mcmanus-resume-2026.pdf">Download the resume</a> to view it.</p>
-  </iframe>
+       <a href="https://github.com/mmcmanus1/resumes/raw/refs/heads/main/matt-mcmanus-resume-2026.pdf">Download the resume</a> to view it.</p>
+  </object>
 </div>
