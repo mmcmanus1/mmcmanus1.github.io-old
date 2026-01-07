@@ -1,4 +1,4 @@
-name: Dark Mode Tests
+name: Tests
 
 on:
   push:
@@ -7,23 +7,58 @@ on:
       - '_sass/**'
       - '_includes/**'
       - '_layouts/**'
+      - '_pages/**'
       - 'assets/js/**'
       - 'tests/**'
+      - 'test/**'
       - 'playwright.config.js'
       - 'package.json'
+      - '.github/workflows/test.yml'
   pull_request:
     branches: [master, main]
     paths:
       - '_sass/**'
       - '_includes/**'
       - '_layouts/**'
+      - '_pages/**'
       - 'assets/js/**'
       - 'tests/**'
+      - 'test/**'
       - 'playwright.config.js'
       - 'package.json'
+      - '.github/workflows/test.yml'
 
 jobs:
-  test:
+  mocha-tests:
+    name: Mocha Tests
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Node dependencies
+        run: npm install
+
+      - name: Build Jekyll site
+        run: bundle exec jekyll build
+
+      - name: Run Mocha tests
+        run: npm run test:mocha
+
+  playwright-tests:
+    name: Playwright Tests
     timeout-minutes: 15
     runs-on: ubuntu-latest
 

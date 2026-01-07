@@ -31,6 +31,8 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.40.0",
+    "cheerio": "^1.1.2",
+    "mocha": "^11.7.5",
     "onchange": "^7.1.0",
     "uglify-js": "^3.17.4"
   },
@@ -40,6 +42,7 @@
     "build:js": "npm run uglify",
     "test": "npx playwright test",
     "test:ui": "npx playwright test --ui",
-    "test:headed": "npx playwright test --headed"
+    "test:headed": "npx playwright test --headed",
+    "test:mocha": "mocha test/**/*.test.js"
   }
 }
