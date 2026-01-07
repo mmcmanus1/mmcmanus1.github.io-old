@@ -3,16 +3,19 @@
    ========================================================================== */
 
 $(document).ready(function () {
-  // Force light theme only
-  var setTheme = function () {
-    $("html").removeAttr("data-theme");
-    $("#theme-icon").removeClass("fa-moon").addClass("fa-sun");
-  };
+  // Theme toggle click handler - CSS handles icon visibility via html[data-theme] selectors
+  $('#theme-toggle').on('click', function() {
+    var currentTheme = document.documentElement.getAttribute('data-theme');
+    var newTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
-  setTheme();
-
-  // Remove any dark theme from localStorage
-  localStorage.removeItem("theme");
+    if (newTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('theme', 'light');
+    }
+  });
 
   // These should be the same as the settings in _variables.scss
   const scssLarge = 925; // pixels
