@@ -29,8 +29,9 @@ on:
       - '.github/workflows/test.yml'
 
 jobs:
-  test:
-    timeout-minutes: 15
+  mocha-tests:
+    name: Mocha Tests
+    timeout-minutes: 10
     runs-on: ubuntu-latest
 
     steps:
@@ -55,6 +56,28 @@ jobs:
 
       - name: Run Mocha tests
         run: npm run test:mocha
+
+  playwright-tests:
+    name: Playwright Tests
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Node dependencies
+        run: npm install
 
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps chromium
