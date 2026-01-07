@@ -5,7 +5,7 @@ show_profile: true
 description: "Matt McManus - ML researcher specializing in LLMs, reinforcement learning, and scientific machine learning. MIT Computer Science M.Eng & B.S."
 keywords: "Matt McManus, ML Researcher, MIT, Machine Learning, LLM, Reinforcement Learning, Scientific Machine Learning"
 ---
-
+<!-- Homepage content -->
 ML researcher focused on LLMs, reinforcement learning, and scientific machine learning.
 
 I am interested in making LLMs and RL agents trustworthy, aligned, and usable in real-world scenarios.
