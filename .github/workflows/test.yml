@@ -1,4 +1,4 @@
-name: Dark Mode Tests
+name: Tests
 
 on:
   push:
@@ -7,8 +7,10 @@ on:
       - '_sass/**'
       - '_includes/**'
       - '_layouts/**'
+      - '_pages/**'
       - 'assets/js/**'
       - 'tests/**'
+      - 'test/**'
       - 'playwright.config.js'
       - 'package.json'
   pull_request:
@@ -17,8 +19,10 @@ on:
       - '_sass/**'
       - '_includes/**'
       - '_layouts/**'
+      - '_pages/**'
       - 'assets/js/**'
       - 'tests/**'
+      - 'test/**'
       - 'playwright.config.js'
       - 'package.json'
 
@@ -43,6 +47,12 @@ jobs:
 
       - name: Install Node dependencies
         run: npm install
+
+      - name: Build Jekyll site
+        run: bundle exec jekyll build
+
+      - name: Run Mocha tests
+        run: npm run test:mocha
 
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps chromium
