@@ -226,11 +226,22 @@
     }
 
     #theme-toggle {
-      a {
-        width: 25px;
-        display: flex;
-        justify-content: center;
-        cursor: pointer;
+      background: transparent;
+      color: var(--global-masthead-link-color);
+      padding: 0.5rem 0;
+      height: auto;
+      position: static;
+
+      &:hover {
+        color: var(--global-masthead-link-color-hover);
+      }
+
+      .moon-icon {
+        display: none;
+      }
+
+      .sun-icon {
+        display: block;
       }
     }
 
@@ -316,6 +327,16 @@
         border-bottom: none;
       }
     }
+  }
+}
+
+html[data-theme="dark"] .greedy-nav .visible-links #theme-toggle {
+  .sun-icon {
+    display: none;
+  }
+
+  .moon-icon {
+    display: block;
   }
 }
 
