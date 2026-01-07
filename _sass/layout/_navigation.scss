@@ -235,14 +235,7 @@
       &:hover {
         color: var(--global-masthead-link-color-hover);
       }
-
-      .moon-icon {
-        display: none;
-      }
-
-      .sun-icon {
-        display: block;
-      }
+      // Icon display rules in head/custom.html for single source of truth
     }
 
     a {
@@ -330,15 +323,7 @@
   }
 }
 
-html[data-theme="dark"] .greedy-nav .visible-links #theme-toggle {
-  .sun-icon {
-    display: none;
-  }
-
-  .moon-icon {
-    display: block;
-  }
-}
+// Dark mode icon rules in head/custom.html for single source of truth
 
 
 /*
@@ -435,7 +420,7 @@ html[data-theme="dark"] .greedy-nav .visible-links #theme-toggle {
     font-weight: bold;
     line-height: 1.5;
     border-bottom: 1px solid var(--global-border-color);
-    text-decoration-line: none !important;
+    text-decoration: none;
 
     &:hover {
       color: #000;
@@ -462,4 +447,9 @@ html[data-theme="dark"] .greedy-nav .visible-links #theme-toggle {
       display: block;
     }
   }
+}
+
+// Override .page__content link styles for TOC
+.page__content .toc__menu a {
+  text-decoration: none;
 }

@@ -91,24 +91,7 @@
   &:hover {
     color: var(--global-link-color);
   }
-
-  .moon-icon {
-    display: inline;
-  }
-
-  .sun-icon {
-    display: none;
-  }
-}
-
-html[data-theme="dark"] .theme-toggle-inline {
-  .sun-icon {
-    display: inline;
-  }
-
-  .moon-icon {
-    display: none;
-  }
+  // Icon display rules in head/custom.html for single source of truth
 }
 
 /* Page Content */
