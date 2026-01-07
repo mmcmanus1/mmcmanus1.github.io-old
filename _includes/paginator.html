@@ -59,7 +59,7 @@
       <li><a href="{{ base_path }}/page{{ paginator.total_pages }}/">{{ paginator.total_pages }}</a></li>
     {% endif %}
 
-    {% comment %} Link next page {% endcomment %}
+    {% comment %} Link to next page {% endcomment %}
     {% if paginator.next_page %}
       <li><a href="{{ base_path }}/page{{ paginator.next_page }}/">{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}</a></li>
     {% else %}
